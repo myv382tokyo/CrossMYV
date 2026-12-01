@@ -195,9 +195,9 @@ void slider(Screen& screen, const Model& model, Work& work, fui::Rect box, bool 
     std::snprintf(work.label, sizeof(work.label), "%s: %d%%", warmth ? tr(STR_WARMTH) : tr(STR_BRIGHTNESS), value);
     pixelui::text(screen.target(), fui::makeRect(box.x, box.y, box.width, 36), work.label, 0);
     const int y = box.y + 38, step = 52;
-    button(screen, work, fui::makeRect(box.x, y, step, step), "-", warmth ? WarmthStep : BrightnessStep, -10);
+    button(screen, work, fui::makeRect(box.x, y, step, step), "-", warmth ? WarmthStep : BrightnessStep, -1);
     button(screen, work, fui::makeRect(box.right() - step, y, step, step), "+", warmth ? WarmthStep : BrightnessStep,
-           10);
+           1);
     const auto action = warmth ? Warmth : Brightness;
     const auto band = fui::makeRect(box.x + 62, y, box.width - 124, 52);
     const auto track = fui::makeRect(band.x, y + 12, band.width, 28);
@@ -227,8 +227,8 @@ void slider(Screen& screen, const Model& model, Work& work, fui::Rect box, bool 
                 fui::Color::Black, fui::TextAlign::Right);
   const int y = box.y + 54, step = 54;
   const auto action = warmth ? WarmthStep : BrightnessStep;
-  button(screen, work, fui::makeRect(box.x, y, step, step), "-", action, -10);
-  button(screen, work, fui::makeRect(box.right() - step, y, step, step), "+", action, 10);
+  button(screen, work, fui::makeRect(box.x, y, step, step), "-", action, -1);
+  button(screen, work, fui::makeRect(box.right() - step, y, step, step), "+", action, 1);
   work.slider = {};
   auto& p = work.slider;
   p.value = value;
