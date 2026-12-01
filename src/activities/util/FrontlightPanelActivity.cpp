@@ -42,7 +42,7 @@ constexpr fui::ActionId ACTION_WARMTH_STEP = quickui::WarmthStep;
 constexpr fui::ActionId ACTION_TILE = quickui::Tile;  // value = tile index
 
 // Buttons and physical keys use ten-point steps; zero switches the light off.
-constexpr int BRIGHTNESS_STEP = 10;
+constexpr int BRIGHTNESS_STEP = 1;
 constexpr uint8_t MIN_BRIGHTNESS = 0;
 
 uint8_t percentFromPermille(const int16_t permille) {
