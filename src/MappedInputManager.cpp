@@ -38,7 +38,8 @@ void MappedInputManager::update(const bool deferHomeButtonAction) const {
     homeButtonInput.setWindow(SETTINGS.homeButtonDoubleTapTiming);
     homeAction =
         homeButtonInput.update(millis(), gpio.wasHomeKeyTapped(), gpio.wasHomeKeyLongPressed(),
-                               wasSwipe() != SwipeDir::None, gpio.wasHomeKeyPressed(), HomeButtonAction::Home,
+                               wasSwipe() != SwipeDir::None, gpio.wasHomeKeyPressed(),
+                               readerTextContext ? HomeButtonAction::NextPage : HomeButtonAction::Home,
                                static_cast<HomeButtonAction>(SETTINGS.homeButtonDoubleTapAction),
                                readerHomeOwned ? HomeButtonAction::ReaderMenu
                                                : static_cast<HomeButtonAction>(SETTINGS.homeButtonLongPressAction),
